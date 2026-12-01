@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PT Bumi Inti Prakarsa – Developer Perumahan Madiun</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Arial', 'Helvetica', 'sans-serif'],
+            sans: ['Arial', 'Helvetica', 'sans-serif'],
+          },
+          colors: {
+            alabaster: '#F7F5F0',
+            limestone: '#EFECE6',
+            stonecard: '#FAF9F6',
+            sandline: '#E2DDD4',
+            taupe: '#8C8478',
+            charcoal: '#2E2C29',
+            graphite: '#5E5952',
+            sage: '#6E7363',
+            bronze: '#968163',
+          },
+          boxShadow: {
+            'soft': '0 12px 36px -12px rgba(46, 44, 41, 0.06)',
+            'card': '0 4px 24px -4px rgba(46, 44, 41, 0.04)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Pengaturan dasar dengan font Arial di seluruh elemen */
+    * {
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background-color: #F7F5F0;
+      color: #2E2C29;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    html {
+      scroll-padding-top: 84px;
+    }
+
+    /* Animasi lembut saat gambar di-hover */
+    .img-zoom {
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .group:hover .img-zoom {
+      transform: scale(1.035);
+    }
+
+    /* Garis pemisah arsitektural halus */
+    .hairline-b {
+      border-bottom: 1px solid rgba(226, 221, 212, 0.85);
+    }
+    .hairline-t {
+      border-top: 1px solid rgba(226, 221, 212, 0.85);
+    }
+
+    /* Transisi filter katalog */
+    .catalog-item {
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+  </style>
+</head>
+<body class="font-sans text-[15px] leading-[1.65] selection:bg-[#E2DDD4] selection:text-[#2E2C29]">
+
+  <!-- Header & Navigasi Transparan Lembut -->
+  <header class="sticky top-0 z-40 bg-[#F7F5F0]/95 backdrop-blur-md hairline-b transition-colors duration-300">
+    <div class="max-w-6xl mx-auto px-6 sm:px-10">
+      <nav class="flex items-center justify-between h-20">
+        <!-- Logo & Nama Perusahaan -->
+        <a href="#top" class="flex items-center gap-3.5 group focus:outline-none">
+          <div class="p-1 bg-stonecard rounded-lg border border-sandline/80 shadow-xs transition-transform duration-300 group-hover:scale-[1.02]">
+            <img 
+              src="data:image/png;base64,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/fr15XI5CALXdQcHByNBR70EwE033fToo48+/fTT//Ef/7Fu3TqlVBiGExMTq1evZuZisXjx4sXrrrvOdd0gCEZGRjZt2rRp06brrrtu3759H//4x2dmZtavX7958+bp6elXXnnlvvvuO3z48KFDh1atWnX06FHP8/70pz+dOHHCWvvpT3/6C1/4Qi6X+/3vf//KK688+eSTa9asefnll8+fP//3v//92LFjFy5cuPHGGzdt2lQsFv/2t7/t27dv9erVe/bs2bp169q1a8fGxk6ePPn973/fGDMzM3PhwoXp6ennnnsuCAJjTPTZpMuNY5WrpiNZoyNj39/ff8MNN4yMjERi2rt374EDB4rF4vDw8DPPPBOGoeu6H/vYx8bHx5l569atd9xxh+d5jz766MjIyL333tvb29vX19fT0yMihUJh//7911xzjeu6hULh4YcfPnny5PDw8IEDB7TWIrJ58+Y9e/YA8H1/27Ztt912m1KKmW+66aZPfOITe/fujdp+cnJy48aNu3bteuihhw4cOFAoFMbHx8fGxr7yla/s2rXL87z777//8OHDc3Nz+/fv37179+Dg4NjY2NDQ0JEjR+6///4HH3yQiIIgeOaZZ4wxmzZt2r1797333vvII4/09/cXi8XXX3/91KlT0TkHDhzYvHlzLpf77Gc/293dTURbtmzxfX9+fr67uzsMw6iDti7MuSDSS5cuNU513pjHqkMZrXUQBJVKJWo6Isrn867rGmM8z4v+w3Gc7u7uIAiY2XGc+fl5a21XV1epVNK62pz5fF5EKpVKva9ls1lmnp+fD4Igm81GAp2bm8vn85G5qFQq2Ww2aoBKpeI4juu60aIyQRD4vu84TmRqy+Wy7/tE1NXVFb2RtXZ+fj56o0wmw8xhGJbL5QhC5PP56KnK5XIkHdd1lVJEFD38/Py87/uu60aXR4ggMo+REkT/Hskngiuxgq4O3pqcnIwEmrwyVn3uxYWEirXRQcQt/aGUQvtVMNsdScCzyyDS0vx104xIdVMZyxZFFq9xUcfIYrTKt5Vm0snztzU+VvQfjQKt48e6+te/1h8oAWAmgCGsxPIgaf4aLYv11v0HGpbZa722cV29dq+wKNxD4tq/S4p/Wv/synOab/+WTCvHNky7FZUbz+HY+y47tb6M5nkXSrnVDnSUeDsfWD+H2zXjMmTdblHtfzCNTgDLCRJgpF6NfGWf9b0i7iWZygTp6YSJ1xsLpRu9c7LPxOJS4voia7GsWMJEWyvbSI1/lGAkE/xbgtFoouSagF01CxiLSzqa/3YptXb2rh0P8HaqfDtfncYuJ0gw+Z7NfHTyxLGxTFOrpqDNNLStr7q8mUdWxMslG7c0bibB7yXchNMDmiWh4Cs39O9Oi9wOLycfjw9YEmYUij05ecGG2DmtW6eifDtFmaCPCVgiDWpIAHwxAUvrTRNCzKVqdHLneBvEHSvQBFMbK82OXbb1V+5otpZknpZdifJ2QuOO/b2jn09zSXxyNnlK06afIvKsnk6sG4F2Mys1uwXmJnHHmql2d0uvtskhXzvA17S1ch3Jnbtdj9Fos25wykGGrcvvtObD0niedknL5HPSM0fpo99kFLuknZgseCu8i5V47HIOsYscdewfKxWepKfolo3zOvrJ5Gxhc11HxC+j/YJosW2wpGXlVxxyXSEbsySD3pF6S04K6naoq9184AnwLuUciOnVfGWD8o66nDI0X9IJbZ0hEksPEpZ+STi44oq5IlJujWnTh2Dp22wRqYSG9VUbF75oFFwjwdROW5PdV+wKsx1poKtkYdpN1bqQ4iOKwFUT6kgmN+oopRGSNZNKyQ2bwCslu4h3fywem2BqlFdHl9uR+0djSVi7BRM7Eo9Nyc2EhaOWxGqurDPsyMktgy1qSht24DrasXexK0VhWSsLLCPJ/TYofnIwnSzl1r7eumJ10/11O9Vrh4sT1kTDUib+XREDfeUosCMzk4ZFSiAYmp1hAnRLI8cE1JFmXr6rAcM7bu28XMrEXpOUWxWx6eR4eJegs7HZgIRl55oohcZij3dkVa3Yp0oTfyUzYh2DQ92uKyUHyvUwsmPHj8VDscB8xY1v8vMvyRwnxCNNtUTtztQJS2jHhuCxEkxeQjtBra5GNmtJ5rhjNiBZ+mkovQXTEfu2EVZvKq2LTY60PnG7YrAlub4VpJmWGmqnpPk74sLmVFaCrNu5snYqGXuTt1OdOyYusPQkZ/KA2eT2iM8ZdkTB6aWTQGenvMOVFzkmK3U7f5gmHbMkiLKIvUsIRhLijnboIpmSTomjr4bhbi2L6GgBUoK/ji5Ux2Kv2HVXG2uLmsYhNcXfjQuwtl6bxnqkByStE3tJ+wHJjUvaG7G1s2vikOrbdlTV2Fre1koltJYbxIbIsXxpcolMO3nF0tbLyHi1E1zzwXbusHFHGverE0KlSdemyV11rlSKhfQdMVxyiiA503glqQAky3OR6KWhDRbk2viLFaFOpEdHn9nOMerkVfjSBIFNV3WUcsL6osshMdKdtCDnujJLw3epGZHUzi29Rkef/x8ZWJntCY8PegAAAABJRU5ErkJggg==" 
+              alt="Logo PT Bumi Inti Prakarsa" 
+              width="34" 
+              height="34" 
+              class="rounded-[5px] block"
+            >
+          </div>
+          <div class="flex flex-col">
+            <span class="font-bold text-[18px] tracking-tight text-charcoal leading-none">
+              Bumi Inti Prakarsa
+            </span>
+            <span class="text-[11px] uppercase tracking-[0.16em] text-taupe mt-1 font-normal">
+              Madiun · Jawa Timur
+            </span>
+          </div>
+        </a>
+
+        <!-- Menu Desktop -->
+        <ul class="hidden md:flex items-center gap-8 text-[13.5px] font-normal text-graphite">
+          <li><a href="#tentang" class="hover:text-charcoal transition-colors py-1">Tentang</a></li>
+          <li><a href="#proyek" class="hover:text-charcoal transition-colors py-1">Proyek</a></li>
+          <li><a href="#katalog" class="hover:text-charcoal transition-colors py-1">Katalog</a></li>
+          <li><a href="#nilai" class="hover:text-charcoal transition-colors py-1">Nilai</a></li>
+          <li><a href="#kontak" class="hover:text-charcoal transition-colors py-1">Kontak</a></li>
+        </ul>
+
+        <!-- CTA Header -->
+        <div class="flex items-center gap-3">
+          <a 
+            href="#kontak" 
+            class="inline-flex items-center justify-center px-5 py-2.5 text-[13.5px] font-bold text-stonecard bg-charcoal hover:bg-[#423F3B] rounded-lg transition-all duration-300 shadow-xs"
+          >
+            Hubungi Kami
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="pt-14 pb-20 md:pt-20 md:pb-28">
+      <div class="max-w-6xl mx-auto px-6 sm:px-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+          
+          <!-- Kolom Narasi Utama -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2.5 text-xs uppercase tracking-[0.16em] text-bronze font-bold">
+              <span class="w-6 h-[1px] bg-bronze/70"></span>
+              Developer Perumahan · Madiun, Jawa Timur
+            </div>
+            
+            <h1 class="font-bold text-[36px] sm:text-[46px] lg:text-[50px] leading-[1.14] tracking-[-0.015em] text-charcoal">
+              Hunian layak untuk keluarga Madiun.
+            </h1>
+            
+            <p class="text-graphite text-[16px] sm:text-[17px] leading-[1.7] max-w-xl font-normal">
+              PT Bumi Inti Prakarsa membangun kawasan perumahan di Wungu dan Jiwan, Kabupaten Madiun, dekat akses tol dan stasiun, dengan skema KPR bersama bank mitra.
+            </p>
+            
+            <div class="pt-3 flex flex-wrap items-center gap-3.5">
+              <a 
+                href="#katalog" 
+                class="inline-flex items-center justify-center px-7 py-3.5 bg-charcoal text-stonecard text-[14px] font-bold rounded-lg hover:bg-[#423F3B] transition-all duration-300 shadow-soft"
+              >
+                Lihat Contoh Katalog
+              </a>
+              <a 
+                href="https://www.google.com/maps/search/?api=1&query=-7.6265913,111.5212107" 
+                target="_blank" 
+                rel="noopener" 
+                class="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-stonecard text-charcoal border border-sandline text-[14px] font-bold rounded-lg hover:bg-limestone/80 hover:border-taupe/50 transition-all duration-300"
+              >
+                <span>Buka Lokasi di Maps</span>
+                <svg class="w-4 h-4 text-taupe" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Kolom Visual Arsitektural -->
+          <div class="lg:col-span-6">
+            <div class="relative rounded-2xl overflow-hidden bg-limestone border border-sandline shadow-soft group">
+              <div class="aspect-[4/3] w-full overflow-hidden">
+                <img 
+                  src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85" 
+                  onerror="this.onerror=null;this.src='https://placehold.co/1200x900/EFECE6/5E5952?text=Kawasan+Hunian+Madiun';"
+                  alt="Ilustrasi Kawasan Hunian Modern PT Bumi Inti Prakarsa" 
+                  class="w-full h-full object-cover img-zoom"
+                >
+              </div>
+              <!-- Caption Halus Bawah Gambar -->
+              <div class="bg-stonecard/95 backdrop-blur-xs px-6 py-4 hairline-t flex items-center justify-between text-xs text-graphite">
+                <span class="font-bold tracking-wide text-charcoal">Wungu &amp; Jiwan, Kabupaten Madiun</span>
+                <span class="text-taupe">Lingkungan Asri &amp; Terencana</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Bar Metrik & Kredibilitas -->
+    <div class="bg-limestone/65 hairline-t hairline-b">
+      <div class="max-w-6xl mx-auto px-6 sm:px-10">
+        <div class="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-sandline">
+          <div class="py-8 sm:px-6 first:pl-0">
+            <b class="block font-bold text-2xl sm:text-[30px] text-charcoal tracking-tight">4+</b>
+            <span class="text-[13.5px] text-graphite mt-1 block">Kawasan &amp; tipe hunian</span>
+          </div>
+          <div class="py-8 px-4 sm:px-8">
+            <b class="block font-bold text-2xl sm:text-[30px] text-charcoal tracking-tight">8,2 ha</b>
+            <span class="text-[13.5px] text-graphite mt-1 block">Lahan Majesty City Resort</span>
+          </div>
+          <div class="py-8 sm:px-8">
+            <b class="block font-bold text-2xl sm:text-[30px] text-charcoal tracking-tight">KPR BTN</b>
+            <span class="text-[13.5px] text-graphite mt-1 block">Developer mitra bank</span>
+          </div>
+          <div class="py-8 px-4 sm:px-8">
+            <b class="block font-bold text-2xl sm:text-[30px] text-charcoal tracking-tight">Apersi</b>
+            <span class="text-[13.5px] text-graphite mt-1 block">Anggota asosiasi pengembang</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section: Tentang Perusahaan -->
+    <section id="tentang" class="py-24 md:py-28">
+      <div class="max-w-6xl mx-auto px-6 sm:px-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          
+          <div class="lg:col-span-5 space-y-4">
+            <div class="text-xs uppercase tracking-[0.16em] text-bronze font-bold">Profil Perusahaan</div>
+            <h2 class="font-bold text-3xl sm:text-[38px] leading-[1.2] text-charcoal">
+              Tentang perusahaan
+            </h2>
+            <div class="w-12 h-[1px] bg-bronze/60 pt-1"></div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-6 text-graphite text-[15.5px] leading-[1.75]">
+            <p class="text-charcoal/90 text-[16.5px] leading-[1.7]">
+              Bumi Inti Prakarsa adalah pengembang perumahan yang berbasis di Madiun. Kami fokus pada kawasan hunian di Kabupaten Madiun, mulai dari rumah subsidi hingga cluster resort, dengan lokasi yang mudah dijangkau dari Gerbang Tol Madiun dan Stasiun Madiun.
+            </p>
+            <p>
+              Perusahaan tercatat sebagai anggota Apersi dan bekerja sama dengan Bank BTN dalam pembiayaan KPR. Penanaman pohon di perumahan Gading bersama BTN menjadi salah satu kegiatan lingkungan yang pernah kami ikuti.
+            </p>
+            <div class="pt-2">
+              <a 
+                href="#nilai" 
+                class="inline-flex items-center gap-2 text-[14px] font-bold text-charcoal border-b border-charcoal/40 pb-1 hover:border-charcoal transition-colors"
+              >
+                <span>Cara kami bekerja</span>
+                <svg class="w-4 h-4 text-taupe" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Proyek Kami -->
+    <section id="proyek" class="py-24 md:py-28 bg-limestone/60 hairline-t hairline-b">
+      <div class="max-w-6xl mx-auto px-6 sm:px-10">
+        
+        <!-- Header Proyek -->
+        <div class="max-w-2xl mb-14 space-y-3">
+          <div class="text-xs uppercase tracking-[0.16em] text-bronze font-bold">Portofolio Kawasan</div>
+          <h2 class="font-bold text-3xl sm:text-[38px] leading-[1.2] text-charcoal">
+            Proyek kami
+          </h2>
+          <p class="text-graphite text-[15.5px] leading-[1.7] pt-1">
+            Pilihan kawasan dengan rentang harga dan gaya hidup berbeda. Harga dan ketersediaan unit berubah, hubungi tim pemasaran untuk informasi terbaru.
+          </p>
+        </div>
+
+        <!-- Grid Kartu Proyek -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          
+          <!-- Proyek 1: Villa Elawana -->
+          <article class="group bg-stonecard rounded-xl border border-sandline overflow-hidden shadow-card hover:shadow-soft transition-all duration-500 flex flex-col">
+            <div class="aspect-[16/11] w-full overflow-hidden bg-limestone relative">
+              <img 
+                src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80" 
+                onerror="this.onerror=null;this.src='https://placehold.co/800x550/EFECE6/5E5952?text=Villa+Elawana';"
+                alt="Villa Elawana Wungu Madiun" 
+                class="w-full h-full object-cover img-zoom"
+              >
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 bg-stonecard/90 backdrop-blur-xs text-[11px] uppercase tracking-[0.14em] font-bold text-charcoal rounded-md border border-sandline/70">
+                Wungu
+              </span>
+            </div>
+            <div class="p-7 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-bold text-[21px] text-charcoal leading-snug mb-2.5">
+                  Villa Elawana
+                </h3>
+                <p class="text-graphite text-[14.5px] leading-[1.68]">
+                  Kawasan hunian dengan beberapa tipe rumah, termasuk Type Lily, di lingkungan Gading Elawana.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 hairline-t flex items-center justify-between text-xs text-taupe">
+                <span>Kawasan Hunian</span>
+                <a href="#katalog" class="text-charcoal font-bold hover:text-bronze transition-colors">Lihat Katalog →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Proyek 2: Majesty City Resort -->
+          <article class="group bg-stonecard rounded-xl border border-sandline overflow-hidden shadow-card hover:shadow-soft transition-all duration-500 flex flex-col">
+            <div class="aspect-[16/11] w-full overflow-hidden bg-limestone relative">
+              <img 
+                src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=900&q=80" 
+                onerror="this.onerror=null;this.src='https://placehold.co/800x550/EFECE6/5E5952?text=Majesty+City+Resort';"
+                alt="Majesty City Resort Wungu Madiun" 
+                class="w-full h-full object-cover img-zoom"
+              >
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 bg-stonecard/90 backdrop-blur-xs text-[11px] uppercase tracking-[0.14em] font-bold text-charcoal rounded-md border border-sandline/70">
+                Wungu
+              </span>
+            </div>
+            <div class="p-7 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-bold text-[21px] text-charcoal leading-snug mb-2.5">
+                  Majesty City Resort
+                </h3>
+                <p class="text-graphite text-[14.5px] leading-[1.68]">
+                  Kawasan bergaya resort di atas lahan sekitar 8,2 hektare, dikenal juga sebagai Madiun Jewel Eastern City.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 hairline-t flex items-center justify-between text-xs text-taupe">
+                <span>Cluster Resort · 8,2 ha</span>
+                <a href="#katalog" class="text-charcoal font-bold hover:text-bronze transition-colors">Lihat Katalog →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Proyek 3: Bumi Sukolilo Residence -->
+          <article class="group bg-stonecard rounded-xl border border-sandline overflow-hidden shadow-card hover:shadow-soft transition-all duration-500 flex flex-col">
+            <div class="aspect-[16/11] w-full overflow-hidden bg-limestone relative">
+              <img 
+                src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80" 
+                onerror="this.onerror=null;this.src='https://placehold.co/800x550/EFECE6/5E5952?text=Bumi+Sukolilo+Residence';"
+                alt="Bumi Sukolilo Residence Jiwan Madiun" 
+                class="w-full h-full object-cover img-zoom"
+              >
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 bg-stonecard/90 backdrop-blur-xs text-[11px] uppercase tracking-[0.14em] font-bold text-charcoal rounded-md border border-sandline/70">
+                Jiwan
+              </span>
+            </div>
+            <div class="p-7 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-bold text-[21px] text-charcoal leading-snug mb-2.5">
+                  Bumi Sukolilo Residence
+                </h3>
+                <p class="text-graphite text-[14.5px] leading-[1.68]">
+                  Pilihan rumah dengan harga lebih terjangkau di Jiwan untuk keluarga muda dan pembeli pertama.
+                </p>
+              </div>
+              <div class="mt-6 pt-4 hairline-t flex items-center justify-between text-xs text-taupe">
+                <span>Hunian Keluarga</span>
+                <a href="#katalog" class="text-charcoal font-bold hover:text-bronze transition-colors">Lihat Katalog →</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Section BARU: Galeri & Contoh Katalog Hunian -->
+    <section id="katalog" class="py-24 md:py-28">
+      <div class="max-w-6xl mx-auto px-6 sm:px-10">
+        
+        <!-- Header Katalog & Tombol Filter -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div class="max-w-xl space-y-3">
+            <div class="text-xs uppercase tracking-[0.16em] text-bronze font-bold">Katalog &amp; Brosur Unit</div>
+            <h2 class="font-bold text-3xl sm:text-[38px] leading-[1.2] text-charcoal">
+              Contoh katalog tipe hunian
+            </h2>
+            <p class="text-graphite text-[15px] leading-[1.7]">
+              Ilustrasi desain fasad, tata ruang, dan spesifikasi tipe rumah yang tersedia di kawasan kami. Klik kartu katalog untuk melihat pratinjau brosur lebih besar.
+            </p>
+          </div>
+
+          <!-- Filter Kategori Katalog -->
+          <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter Kategori Katalog">
+            <button 
+              type="button" 
+              data-filter="all" 
+              class="filter-btn active px-4 py-2 text-xs font-bold rounded-lg border transition-all duration-200 bg-charcoal text-stonecard border-charcoal"
+            >
+              Semua Tipe
+            </button>
+            <button 
+              type="button" 
+              data-filter="cluster" 
+              class="filter-btn px-4 py-2 text-xs font-bold rounded-lg border transition-all duration-200 bg-stonecard text-graphite border-sandline hover:border-taupe"
+            >
+              Cluster &amp; Villa
+            </button>
+            <button 
+              type="button" 
+              data-filter="resort" 
+              class="filter-btn px-4 py-2 text-xs font-bold rounded-lg border transition-all duration-200 bg-stonecard text-graphite border-sandline hover:border-taupe"
+            >
+              Resort Premium
+            </button>
+            <button 
+              type="button" 
+              data-filter="subsidi" 
+              class="filter-btn px-4 py-2 text-xs font-bold rounded-lg border transition-all duration-200 bg-stonecard text-graphite border-sandline hover:border-taupe"
+            >
+              Rumah Subsidi
+            </button>
+          </div>
+        </div>
+
+        <!-- Grid Kartu Katalog Tipe Rumah (4 Contoh Katalog) -->
+        <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <!-- Katalog 1: Type Lily 36/72 -->
+          <div 
+            class="catalog-item group bg-stonecard rounded-xl border border-sandline overflow-hidden shadow-card hover:shadow-soft transition-all duration-300 flex flex-col cursor-pointer"
+            data-category="cluster"
+            data-title="Type Lily 36/72"
+            data-location="Villa Elawana · Wungu"
+            data-spec="LB 36 m² / LT 72 m² · 2 Kamar Tidur · 1 Kamar Mandi · Carport"
+            data-desc="Hunian modern tropis dengan pencahayaan alami optimal dan tata ruang efisien untuk keluarga muda di lingkungan asri Gading Elawana."
+            data-img="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=85"
+            onclick="openCatalogModal(this)"
+          >
+            <div class="aspect-[4/3] w-full overflow-hidden bg-limestone relative">
+              <img 
+                src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80" 
+                onerror="this.onerror=null;this.src='https://placehold.co/600x450/EFECE6/5E5952?text=Type+Lily+36/72';"
+                alt="Katalog Type Lily 36/72 Villa Elawana" 
+                class="w-full h-full object-cover img-zoom"
+              >
+              <span class="absolute top-3 left-3 px-2.5 py-1 bg-stonecard/95 text-[10.5px] uppercase tracking-[0.12em] font-bold text-charcoal rounded border border-sandline">
+                Villa Elawana
+              </span>
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 bg-charcoal/85 text-stonecard text-[11px] font-bold rounded">
+                Katalog 01
+              </span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-bold text-[18px] text-charcoal mb-1.5 group-hover:text-bronze transition-colors">
+                  Type Lily 36/72
+                </h3>
+                <p class="text-xs text-graphite leading-relaxed mb-4">
+                  Desain minimalis modern dengan taman depan dan sirkulasi udara silang.
+                </p>
+              </div>
+              <div class="pt-3.5 hairline-t space-y-2 text-xs text-graphite">
+                <div class="flex justify-between">
+                  <span class="text-taupe">Luas Bangunan / Tanah</span>
+                  <span class="font-bold text-charcoal">36 m² / 72 m²</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-taupe">Kamar Tidur / Mandi</span>
+                  <span class="font-bold text-charcoal">2 KT · 1 KM</span>
+                </div>
+                <div class="pt-2 text-right">
+                  <span class="text-[11.5px] font-bold text-bronze group-hover:underline">Buka Brosur →</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Katalog 2: Type Magnolia 45/90 -->
+          <div 
+            class="catalog-item group bg-stonecard rounded-xl border border-sandline overflow-hidden shadow-card hover:shadow-soft transition-all duration-300 flex flex-col cursor-pointer"
+            data-category="cluster"
+            data-title="Type Magnolia 45/90"
+            data-location="Villa Elawana · Wungu"
+            data-spec="LB 45 m² / LT 90 m² · 2 Kamar Tidur · 1 Kamar Mandi · Ruang Keluarga Luas"
+            data-desc="Tipe pengembangan dengan halaman belakang lebih lapang, cocok untuk keluarga yang menginginkan ruang tumbuh yang nyaman."
+            data-img="https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1200&q=85"
+            onclick="openCatalogModal(this)"
+          >
+            <div class="aspect-[4/3] w-full overflow-hidden bg-limestone relative">
+              <img 
+                src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=800&q=80" 
+                onerror="this.onerror=null;this.src='https://placehold.co/600x450/EFECE6/5E5952?text=Type+Magnolia+45/90';"
+                alt="Katalog Type Magnolia 45/90" 
+                class="w-full h-full object-cover img-zoom"
+              >
+              <span class="absolute top-3 left-3 px-2.5 py-1 bg-stonecard/95 text-[10.5px] uppercase tracking-[0.12em] font-bold text-charcoal rounded border border-sandline">
+                Villa Elawana
+              </span>
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 bg-charcoal/85 text-stonecard text-[11px] font-bold rounded">
+                Katalog 02
+              </span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-bold text-[18px] text-charcoal mb-1.5 group-hover:text-bronze transition-colors">
+                  Type Magnolia 45/90
+                </h3>
+                <p class="text-xs text-graphite leading-relaxed mb-4">
+                  Fasad elegan beraksen batu alam dengan sisa lahan belakang yang luas.
+                </p>
+              </div>
+              <div class="pt-3.5 hairline-t space-y-2 text-xs text-graphite">
+                <div class="flex justify-between">
+                  <span class="text-taupe">Luas Bangunan / Tanah</span>
+                  <span class="font-bold text-charcoal">45 m² / 90 m²</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-taupe">Kamar Tidur / Mandi</span>
+                  <span class="font-bold text-charcoal">2 KT · 1 KM</span>
+                </div>
+                <div class="pt-2 text-right">
+                  <span class="text-[11.5px] font-bold text-bronze group-hover:underline">Buka Brosur →</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Katalog 3: Type Orchid 60/120 (Resort) -->
+          <div 
+            class="catalog-item group bg-stonecard rounded-xl border border-sandline overflow-hidden shadow-card hover:shadow-soft transition-all duration-300 flex flex-col cursor-pointer"
+            data-category="resort"
+            data-title="Type Orchid 60/120"
+            data-location="Majesty City Resort · Wungu"
+            data-spec="LB 60 m² / LT 120 m² · 3 Kamar Tidur · 2 Kamar Mandi · Carport 2 Mobil"
+            data-desc="Hunian bergaya resort eksklusif di kawasan 8,2 hektare dengan jalan lingkungan lebar, ruang tamu lega, dan plafon tinggi."
+            data-img="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=85"
+            onclick="openCatalogModal(this)"
+          >
+            <div class="aspect-[4/3] w-full overflow-hidden bg-limestone relative">
+              <img 
+                src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=80" 
+                onerror="this.onerror=null;this.src='https://placehold.co/600x450/EFECE6/5E5952?text=Type+Orchid+60/120';"
+                alt="Katalog Type Orchid 60/120 Majesty City Resort" 
+                class="w-full h-full object-cover img-zoom"
+              >
+              <span class="absolute top-3 left-3 px-2.5 py-1 bg-stonecard/95 text-[10.5px] uppercase tracking-[0.12em] font-bold text-charcoal rounded border border-sandline">
+                Majesty Resort
+              </span>
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 bg-charcoal/85 text-stonecard text-[11px] font-bold rounded">
+                Katalog 03
+              </span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-bold text-[18px] text-charcoal mb-1.5 group-hover:text-bronze transition-colors">
+                  Type Orchid 60/120
+                </h3>
+                <p class="text-xs text-graphite leading-relaxed mb-4">
+                  Tipe premium nuansa resort dengan 3 kamar tidur dan bukaan kaca lebar.
+                </p>
+              </div>
+              <div class="pt-3.5 hairline-t space-y-2 text-xs text-graphite">
+                <div class="flex justify-between">
+                  <span class="text-taupe">Luas Bangunan / Tanah</span>
+                  <span class="font-bold text-charcoal">60 m² / 120 m²</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-taupe">Kamar Tidur / Mandi</span>
+                  <span class="font-bold text-charcoal">3 KT · 2 KM</span>
+                </div>
+                <div class="pt-2 text-right">
+                  <span class="text-[11.5px] font-bold text-bronze group-hover:underline">Buka Brosur →</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Katalog 4: Type Subsidi 30/60 -->
+          <div 
+            class="catalog-item group bg-stonecard rounded-xl border border-sandline overflow-hidden shadow-card hover:shadow-soft transition-all duration-300 flex flex-col cursor-pointer"
+            data-category="subsidi"
+            data-title="Type Subsidi 30/60"
+            data-location="Bumi Sukolilo Residence · Jiwan"
+            data-spec="LB 30 m² / LT 60 m² · 2 Kamar Tidur · 1 Kamar Mandi · Skema KPR Subsidi"
+            data-desc="Solusi rumah pertama dengan cicilan ringan melalui skema KPR BTN, lokasi strategis di Jiwan dengan akses mudah ke pusat kota Madiun."
+            data-img="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1200&q=85"
+            onclick="openCatalogModal(this)"
+          >
+            <div class="aspect-[4/3] w-full overflow-hidden bg-limestone relative">
+              <img 
+                src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80" 
+                onerror="this.onerror=null;this.src='https://placehold.co/600x450/EFECE6/5E5952?text=Type+Subsidi+30/60';"
+                alt="Katalog Type Subsidi 30/60 Bumi Sukolilo Residence" 
+                class="w-full h-full object-cover img-zoom"
+              >
+              <span class="absolute top-3 left-3 px-2.5 py-1 bg-stonecard/95 text-[10.5px] uppercase tracking-[0.12em] font-bold text-charcoal rounded border border-sandline">
+                Bumi Sukolilo
+              </span>
+              <span class="absolute bottom-3 right-3 px-2.5 py-1 bg-charcoal/85 text-stonecard text-[11px] font-bold rounded">
+                Katalog 04
+              </span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-bold text-[18px] text-charcoal mb-1.5 group-hover:text-bronze transition-colors">
+                  Type Subsidi 30/60
+                </h3>
+                <p class="text-xs text-graphite leading-relaxed mb-4">
+                  Hunian fungsional 2 kamar tidur dengan skema pembiayaan KPR terjangkau.
+                </p>
+              </div>
+              <div class="pt-3.5 hairline-t space-y-2 text-xs text-graphite">
+                <div class="flex justify-between">
+                  <span class="text-taupe">Luas Bangunan / Tanah</span>
+                  <span class="font-bold text-charcoal">30 m² / 60 m²</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-taupe">Kamar Tidur / Mandi</span>
+                  <span class="font-bold text-charcoal">2 KT · 1 KM</span>
+                </div>
+                <div class="pt-2 text-right">
+                  <span class="text-[11.5px] font-bold text-bronze group-hover:underline">Buka Brosur →</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Catatan Katalog -->
+        <div class="mt-8 px-5 py-4 bg-limestone/70 rounded-xl border border-sandline flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-graphite">
+          <span>* Gambar di atas merupakan ilustrasi contoh katalog desain &amp; konsep hunian. Spesifikasi teknis detail dan siteplan terbaru tersedia di kantor pemasaran.</span>
+          <a href="#kontak" class="font-bold text-charcoal hover:text-bronze whitespace-nowrap">Minta Brosur Lengkap →</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Section: Cara Kami Bekerja (Nilai) -->
+    <section id="nilai" class="py-24 md:py-28 bg-limestone/50 hairline-t">
+      <div class="max-w-6xl mx-auto px-6 sm:px-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          
+          <div class="lg:col-span-5 space-y-4">
+            <div class="text-xs uppercase tracking-[0.16em] text-bronze font-bold">Komitmen &amp; Standar</div>
+            <h2 class="font-bold text-3xl sm:text-[38px] leading-[1.2] text-charcoal">
+              Cara kami bekerja
+            </h2>
+            <p class="text-graphite text-[15.5px] leading-[1.7] pt-1">
+              Membangun rumah adalah janji jangka panjang. Kami menjaganya lewat hal-hal yang bisa dicek calon pembeli.
+            </p>
+            
+            <!-- Foto Suasana Lingkungan Hijau -->
+            <div class="pt-4 hidden lg:block">
+              <div class="rounded-xl overflow-hidden border border-sandline aspect-[16/10] bg-limestone">
+                <img 
+                  src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" 
+                  onerror="this.onerror=null;this.src='https://placehold.co/800x500/EFECE6/5E5952?text=Lingkungan+Asri';"
+                  alt="Detail arsitektur dan lingkungan hijau" 
+                  class="w-full h-full object-cover opacity-95"
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <ul class="divide-y divide-sandline border-t border-b border-sandline">
+              <li class="py-6 sm:py-7 flex items-start gap-5">
+                <span class="text-base text-bronze font-bold pt-0.5">01</span>
+                <div class="text-graphite leading-[1.7]">
+                  <strong class="font-bold text-charcoal">Lokasi dekat akses.</strong> Kawasan dipilih dekat tol, stasiun, rumah sakit, dan sekolah.
+                </div>
+              </li>
+              <li class="py-6 sm:py-7 flex items-start gap-5">
+                <span class="text-base text-bronze font-bold pt-0.5">02</span>
+                <div class="text-graphite leading-[1.7]">
+                  <strong class="font-bold text-charcoal">Pembiayaan jelas.</strong> Kerja sama KPR dengan bank mitra, simulasi cicilan dibantu tim kami.
+                </div>
+              </li>
+              <li class="py-6 sm:py-7 flex items-start gap-5">
+                <span class="text-base text-bronze font-bold pt-0.5">03</span>
+                <div class="text-graphite leading-[1.7]">
+                  <strong class="font-bold text-charcoal">Legalitas terbuka.</strong> Dokumen kawasan dapat ditanyakan sebelum akad.
+                </div>
+              </li>
+              <li class="py-6 sm:py-7 flex items-start gap-5">
+                <span class="text-base text-bronze font-bold pt-0.5">04</span>
+                <div class="text-graphite leading-[1.7]">
+                  <strong class="font-bold text-charcoal">Lingkungan hijau.</strong> Penghijauan menjadi bagian dari kawasan.
+                </div>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Kontak -->
+    <section id="kontak" class="py-24 md:py-28 bg-limestone/70 hairline-t">
+      <div class="max-w-6xl mx-auto px-6 sm:px-10">
+        <div class="bg-stonecard rounded-2xl border border-sandline p-8 sm:p-12 md:p-14 shadow-soft">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            
+            <div class="lg:col-span-6 space-y-4">
+              <div class="text-xs uppercase tracking-[0.16em] text-bronze font-bold">Layanan Pemasaran</div>
+              <h2 class="font-bold text-3xl sm:text-[36px] leading-[1.2] text-charcoal">
+                Kunjungi atau hubungi kami
+              </h2>
+              <p class="text-graphite text-[15.5px] leading-[1.7] max-w-md">
+                Datang ke kantor pemasaran untuk melihat rumah contoh dan berkonsultasi langsung.
+              </p>
+            </div>
+
+            <div class="lg:col-span-6 lg:border-l lg:border-sandline lg:pl-12">
+              <dl class="space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-[120px_1fr] gap-1 sm:gap-4">
+                  <dt class="text-xs uppercase tracking-[0.14em] text-taupe font-bold pt-1">Lokasi</dt>
+                  <dd class="text-charcoal font-normal">
+                    Kabupaten Madiun, Jawa Timur<br>
+                    <a 
+                      href="https://www.google.com/maps/search/?api=1&query=-7.6265913,111.5212107" 
+                      target="_blank" 
+                      rel="noopener" 
+                      class="inline-flex items-center gap-1.5 text-sm text-bronze hover:text-charcoal underline underline-offset-4 mt-1 transition-colors"
+                    >
+                      Petunjuk arah di Google Maps
+                    </a>
+                  </dd>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-[120px_1fr] gap-1 sm:gap-4 pt-4 hairline-t">
+                  <dt class="text-xs uppercase tracking-[0.14em] text-taupe font-bold pt-1">WhatsApp</dt>
+                  <dd>
+                    <a 
+                      id="wa" 
+                      href="#" 
+                      class="inline-flex items-center gap-2 text-charcoal font-bold hover:text-bronze underline underline-offset-4 transition-colors"
+                    >
+                      Tambahkan nomor
+                    </a>
+                  </dd>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-[120px_1fr] gap-1 sm:gap-4 pt-4 hairline-t">
+                  <dt class="text-xs uppercase tracking-[0.14em] text-taupe font-bold pt-1">Jam kantor</dt>
+                  <dd class="text-graphite">Senin – Sabtu, 08.00 – 16.00</dd>
+                </div>
+              </dl>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Minimalis -->
+  <footer class="bg-alabaster hairline-t py-10">
+    <div class="max-w-6xl mx-auto px-6 sm:px-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-taupe">
+      <div>© 2026 PT Bumi Inti Prakarsa. Madiun, Jawa Timur.</div>
+      <div class="flex items-center gap-6">
+        <a href="#tentang" class="hover:text-charcoal transition-colors">Tentang</a>
+        <a href="#proyek" class="hover:text-charcoal transition-colors">Proyek</a>
+        <a href="#katalog" class="hover:text-charcoal transition-colors">Katalog</a>
+        <a href="#nilai" class="hover:text-charcoal transition-colors">Nilai</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal / Lightbox Pratinjau Brosur Katalog -->
+  <div 
+    id="catalog-modal" 
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-[#2E2C29]/65 backdrop-blur-xs p-4 sm:p-6"
+    onclick="if(event.target === this) closeCatalogModal()"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div class="bg-stonecard border border-sandline rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl animate-fadeIn">
+      <!-- Gambar Brosur Besar -->
+      <div class="relative aspect-[16/10] bg-limestone">
+        <img 
+          id="modal-img" 
+          src="" 
+          alt="Pratinjau Katalog Hunian" 
+          class="w-full h-full object-cover"
+        >
+        <button 
+          type="button" 
+          onclick="closeCatalogModal()" 
+          aria-label="Tutup pratinjau"
+          class="absolute top-4 right-4 w-9 h-9 rounded-full bg-stonecard/95 text-charcoal border border-sandline flex items-center justify-center hover:bg-limestone transition-colors font-bold text-sm shadow-xs"
+        >
+          ✕
+        </button>
+        <div id="modal-location" class="absolute bottom-4 left-4 px-3 py-1 bg-stonecard/95 text-xs font-bold text-charcoal rounded-md border border-sandline">
+        </div>
+      </div>
+
+      <!-- Detail Spesifikasi Brosur -->
+      <div class="p-6 sm:p-8 space-y-4">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 id="modal-title" class="font-bold text-2xl text-charcoal"></h3>
+          <span class="text-xs uppercase tracking-[0.14em] text-bronze font-bold">PT Bumi Inti Prakarsa</span>
+        </div>
+        
+        <div id="modal-spec" class="px-4 py-2.5 bg-limestone/80 rounded-lg border border-sandline text-xs font-bold text-charcoal">
+        </div>
+
+        <p id="modal-desc" class="text-sm text-graphite leading-relaxed">
+        </p>
+
+        <div class="pt-4 hairline-t flex flex-wrap items-center justify-between gap-3">
+          <span class="text-xs text-taupe">Simulasi KPR &amp; daftar harga tersedia melalui tim marketing.</span>
+          <div class="flex items-center gap-2.5">
+            <button 
+              type="button" 
+              onclick="closeCatalogModal()" 
+              class="px-4 py-2.5 text-xs font-bold text-graphite bg-limestone hover:bg-sandline/70 rounded-lg transition-colors"
+            >
+              Tutup
+            </button>
+            <a 
+              href="#kontak" 
+              onclick="closeCatalogModal()" 
+              class="px-5 py-2.5 text-xs font-bold text-stonecard bg-charcoal hover:bg-[#423F3B] rounded-lg transition-colors"
+            >
+              Konsultasi Unit Ini
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* Ganti nomor WhatsApp (format 62812xxxx) */
+    var NOMOR = "";
+    if (NOMOR) {
+      var a = document.getElementById("wa");
+      a.href = "https://wa.me/" + NOMOR;
+      a.textContent = "+" + NOMOR;
+      a.target = "_blank";
+      a.rel = "noopener";
+    }
+
+    /* Logika Filter Kategori Katalog */
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const catalogItems = document.querySelectorAll('.catalog-item');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const selected = btn.getAttribute('data-filter');
+
+        // Perbarui status tombol aktif
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-charcoal', 'text-stonecard', 'border-charcoal');
+          b.classList.add('bg-stonecard', 'text-graphite', 'border-sandline');
+        });
+        btn.classList.remove('bg-stonecard', 'text-graphite', 'border-sandline');
+        btn.classList.add('bg-charcoal', 'text-stonecard', 'border-charcoal');
+
+        // Tampilkan / sembunyikan kartu katalog
+        catalogItems.forEach(item => {
+          const cat = item.getAttribute('data-category');
+          if (selected === 'all' || cat === selected) {
+            item.style.display = 'flex';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    /* Logika Modal / Lightbox Pratinjau Brosur Katalog */
+    const modal = document.getElementById('catalog-modal');
+    const modalImg = document.getElementById('modal-img');
+    const modalTitle = document.getElementById('modal-title');
+    const modalLocation = document.getElementById('modal-location');
+    const modalSpec = document.getElementById('modal-spec');
+    const modalDesc = document.getElementById('modal-desc');
+
+    function openCatalogModal(card) {
+      modalImg.src = card.getAttribute('data-img');
+      modalTitle.textContent = card.getAttribute('data-title');
+      modalLocation.textContent = card.getAttribute('data-location');
+      modalSpec.textContent = card.getAttribute('data-spec');
+      modalDesc.textContent = card.getAttribute('data-desc');
+      
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCatalogModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Tutup modal dengan tombol Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+        closeCatalogModal();
+      }
+    });
+  </script>
+</body>
+</html>
